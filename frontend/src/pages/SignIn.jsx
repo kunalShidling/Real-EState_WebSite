@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link ,useNavigate} from "react-router-dom";
 import { useDispatch,useSelector} from "react-redux";
 import { signInFailure, signInStart,signInSuccess} from "../redux/user/userSlice.js";
+import OAuth from "../components/OAuth.jsx";
 
 
 
@@ -68,9 +69,7 @@ export default function SignIn() {
           <button className="bg-black text-white rounded-md p-2 w-30  hover:opacity-90 ">
             {loading ? "Loading" : "Sign In"}
           </button>
-          <button className="bg-red-600 text-white rounded-md p-2 w-30 ">
-            Sign in with Google
-          </button>
+            <OAuth />
         </div>
       </form>
 

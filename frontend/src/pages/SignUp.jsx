@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { Link ,useNavigate} from "react-router-dom";
+import OAuth from "../components/OAuth";
+
 
 export default function SignUp() {
   const [formData, setFormData] = useState({});
@@ -72,9 +74,7 @@ export default function SignUp() {
           <button className="bg-black text-white rounded-md p-2 w-30  hover:opacity-90 ">
             {loading ? "Loading" : "Sign Up"}
           </button>
-          <button className="bg-red-600 text-white rounded-md p-2 w-30 ">
-            Sign Up with Google
-          </button>
+            <OAuth />
         </div>
       </form>
 

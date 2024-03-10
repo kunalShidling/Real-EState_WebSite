@@ -1,41 +1,43 @@
 import React, { useState } from "react";
 import { Link ,useNavigate} from "react-router-dom";
+import { useDispatch,useSelector} from "react-redux";
+import { signInFailure, signInStart,signInSuccess} from "../redux/user/userSlice.js";
+
+
+
 
 export default function SignIn() {
   const [formData, setFormData] = useState({});
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const navigate = useNavigate()
-  const handleChange = (data) => {
+  const { loading, error } = useSelector((state) => state.user);
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const handleChange = (e) => {
     setFormData({
       ...formData,
-      [data.target.id]: data.target.value,
+      [e.target.id]: e.target.value,
     });
   };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      setLoading(true);
-      const res = await fetch("/api/auth/signin", {
-        method: "POST",
+      dispatch(signInStart());
+      const res = await fetch('/api/auth/signin', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify(formData),
       });
       const data = await res.json();
+      console.log(data);
       if (data.success === false) {
-        setError(data.message);
-        setLoading(false);
+        dispatch(signInFailure(data.message));
         return;
       }
-      setLoading(false);
-      setError(null);
+      dispatch(signInSuccess(data));
       navigate('/');
     } catch (error) {
-      setLoading(false);
-      setError(error.message);
+      dispatch(signInFailure(error.message));
     }
   };
 
@@ -76,7 +78,7 @@ export default function SignIn() {
         <h2>Dont have an account Have an account ? </h2>
         <Link to={"/sign-up"}>
           <button className="text-white p-4 rounded-md bg-blue-500 ">
-            Sign In
+            Sign Up
           </button>
         </Link>
       </div>

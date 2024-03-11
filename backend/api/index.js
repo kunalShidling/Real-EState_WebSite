@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import userRouter from "./routes/user.route.js";
 import userAuth from "./routes/auth.route.js";
 import cookieParser from 'cookie-parser';
+import listingRouter from './routes/listing.route.js';
 dotenv.config();
 mongoose
   .connect(
@@ -39,6 +40,7 @@ app.use(function(req, res, next) {
 
 app.use("/api/user", userRouter);
 app.use("/api/auth", userAuth);
+app.use('/api/listing', listingRouter);
 
 
 app.use((err, req, res, next) => {

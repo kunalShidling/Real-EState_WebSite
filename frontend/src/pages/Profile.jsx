@@ -18,6 +18,7 @@ import {
 } from "../redux/user/userSlice";
 import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
+import { data } from "autoprefixer";
 
 export default function Profile() {
   const fileRef = useRef(null);
@@ -233,7 +234,7 @@ export default function Profile() {
           Delete account
         </span>
         <span onClick={handleSignOut} className="text-red-700 cursor-pointer">
-          Sign out
+          Log out
         </span>
       </div>
 

@@ -7,8 +7,8 @@ import cookieParser from 'cookie-parser';
 dotenv.config();
 mongoose
   .connect(
-    // "mongodb+srv://shreezvevoo:9enIfMqRJszkkqFj@realestate-cluster.s9tjvx4.mongodb.net/?retryWrites=true&w=majority",
-        "mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.1.5"
+    "mongodb+srv://shreezvevoo:9enIfMqRJszkkqFj@realestate-cluster.s9tjvx4.mongodb.net/?retryWrites=true&w=majority",
+        // "mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.1.5"
 
 
   )

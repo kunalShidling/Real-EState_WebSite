@@ -6,7 +6,10 @@ import userAuth from "./routes/auth.route.js";
 dotenv.config();
 mongoose
   .connect(
-    "mongodb+srv://shreezvevoo:9enIfMqRJszkkqFj@realestate-cluster.s9tjvx4.mongodb.net/?retryWrites=true&w=majority",
+    // "mongodb+srv://shreezvevoo:9enIfMqRJszkkqFj@realestate-cluster.s9tjvx4.mongodb.net/?retryWrites=true&w=majority",
+        "mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.1.5"
+
+
   )
   .then(() => {
     console.log("Connected to MongoDB");
@@ -17,6 +20,19 @@ mongoose
 
 const app = express();
 app.use(express.json());
+
+
+
+//CORS
+
+app.use(function(req, res, next) {
+  res.header("Access-Control-Allow-Origin", "*");
+  res.header("Access-Control-Allow-Methods", "GET, PUT, POST");
+  res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
+  next();
+});
+
+
 
 app.use("/api/user", userRouter);
 app.use("/api/auth", userAuth);

@@ -1,58 +1,75 @@
-import React from "react";
-import { useLocation, useNavigate } from "react-router";
-import {FaSearch} from 'react-icons/fa';
-export default function Header() {
-  const currentLocation = useLocation();
-  const navigate = useNavigate();
-  const pathRoute = function (route) {
-    if (route === currentLocation.pathname) {
-      return true;
-    }
-  };
-  return (
-    <div className="main-container bg-black w-screen flex  ">
-      <header className=" flex justify-between items-center border p-6  border-black   bg-black text-white w-screen  ">
-        <div>
-          <img
-            src=""
-            alt="69 Accres"
-            className="cursor-pointer"
-            onClick={() => navigate("/")}
-          />
-        </div>
-        <div className="search-bar">
-          <form action="" name="search
-          ">
-            <input type="text" id="search-content"  className="rounded-md p-3 text-black" />
-            {<button className="btn ml-3  border p-4 rounded-xl hover:bg-white hover:text-black border-white"> Search </button>}
+import { FaSearch } from 'react-icons/fa';
+import { Link, useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { useEffect, useState } from 'react';
 
-          </form>
-        </div>
-        <div>
-          <ul className="flex justify-around space-x-10">
-            <li
-              className={`py-3 text-sm font-bold  text-white hover:cursor-pointer   ${pathRoute("/") && "text-white border-b-[3px] border-b-red "}   `}
-              onClick={() => {
-                navigate("/");
-              }}
-            >
-              Home{" "}
+export default function Header() {
+  const { currentUser } = useSelector((state) => state.user);
+  const [searchTerm, setSearchTerm] = useState('');
+  const navigate = useNavigate();
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const urlParams = new URLSearchParams(window.location.search);
+    urlParams.set('searchTerm', searchTerm);
+    const searchQuery = urlParams.toString();
+    navigate(`/search?${searchQuery}`);
+  };
+
+  useEffect(() => {
+    const urlParams = new URLSearchParams(location.search);
+    const searchTermFromUrl = urlParams.get('searchTerm');
+    if (searchTermFromUrl) {
+      setSearchTerm(searchTermFromUrl);
+    }
+  }, [location.search]);
+  return (
+    <header className='bg-black text-white shadow-xl'>
+      <div className='flex justify-between items-center max-w-6xl mx-auto p-3'>
+        <Link to='/'>
+          <h1 className='font-bold text-sm sm:text-xl flex flex-wrap'>
+            <span className='text-white'>69</span>
+            <span className='text-white'>Acres</span>
+          </h1>
+        </Link>
+        <form
+          onSubmit={handleSubmit}
+          className='bg-black text-white p-4 rounded-lg flex items-center'
+        >
+          <input
+            type='text'
+            placeholder='Search...'
+            className='bg-transparent focus:outline-none w-24 sm:w-64'
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+          <button>
+            <FaSearch className='text-slate-600' />
+          </button>
+        </form>
+        <ul className='flex gap-4'>
+          <Link to='/'>
+            <li className='hidden sm:inline text-slate-700 hover:underline'>
+              Home
             </li>
-            <li
-              className={`py-3 text-sm font-bold  text-white hover:cursor-pointer   ${pathRoute("/offers") && "text-white border-b-[3px] "} `}
-              onClick={() => navigate("/offers")}
-            >
-              Offers{" "}
+          </Link>
+          <Link to='/about'>
+            <li className='hidden sm:inline text-slate-700 hover:underline'>
+              About
             </li>
-            <li
-              className={`py-3 text-sm font-bold  text-white hover:cursor-pointer   ${pathRoute("/sign-in") && "text-white border-b-[3px] "} `}
-              onClick={() => navigate("/sign-in")}
-            >
-              Sign In
-            </li>
-          </ul>
-        </div>
-      </header>
-    </div>
+          </Link>
+          <Link to='/profile'>
+            {currentUser ? (
+              <img
+                className='rounded-full h-7 w-7 object-cover'
+                src={currentUser.photo}
+                alt='profile'
+              />
+            ) : (
+              <li className=' text-slate-700 hover:underline'> Sign in</li>
+            )}
+          </Link>
+        </ul>
+      </div>
+    </header>
   );
 }

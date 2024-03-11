@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import dotenv from "dotenv";
 import userRouter from "./routes/user.route.js";
 import userAuth from "./routes/auth.route.js";
+import cookieParser from 'cookie-parser';
 dotenv.config();
 mongoose
   .connect(
@@ -24,6 +25,8 @@ app.use(express.json());
 
 
 //CORS
+
+app.use(cookieParser());
 
 app.use(function(req, res, next) {
   res.header("Access-Control-Allow-Origin", "*");

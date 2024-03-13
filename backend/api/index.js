@@ -5,6 +5,7 @@ import userRouter from "./routes/user.route.js";
 import userAuth from "./routes/auth.route.js";
 import cookieParser from 'cookie-parser';
 import listingRouter from './routes/listing.route.js';
+import path from 'path'
 dotenv.config();
 mongoose
   .connect(
@@ -17,6 +18,14 @@ mongoose
   .catch((error) => {
     console.error("Error connecting to MongoDB:", error);
   });
+
+
+const __dirname = path.resolve()
+
+app.use(express.static(path.join(__dirname,'/frontend/dist')))
+app.get('*',(req,res) => {
+  res.sendFile(path.join(__dirname,'frontend','dist','index.html'))
+})
 
 const app = express();
 app.use(express.json());

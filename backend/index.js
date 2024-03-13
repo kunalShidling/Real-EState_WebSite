@@ -22,12 +22,8 @@ mongoose
 const app = express();
 app.use(express.json());
 
-// const __dirname = path.resolve();
-//
-// app.use(express.static(path.join(__dirname, "/frontend/dist")));
-// app.get("*", (req, res) => {
-//   res.sendFile(path.join(__dirname, "frontend", "dist", "index.html"));
-// });
+const __dirname = path.resolve();
+
 
 //CORS
 
@@ -46,6 +42,12 @@ app.use(function (req, res, next) {
 app.use("/api/user", userRouter);
 app.use("/api/auth", userAuth);
 app.use("/api/listing", listingRouter);
+
+ app.use(express.static(path.join(__dirname, "/frontend/dist")));
+ app.get("*", (req, res) => {
+ res.sendFile(path.join(__dirname, "frontend", "dist", "index.html"));
+ });
+
 
 app.use((err, req, res, next) => {
   const statusCode = err.statusCode || 500;

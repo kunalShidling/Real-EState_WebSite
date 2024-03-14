@@ -23,12 +23,12 @@ export default function Header() {
     }
   }, [location.search]);
   return (
-    <header className="bg-black text-white shadow-xl">
+    <header className="bg-black text-white shadow-xl z-100 ">
       <div className="flex justify-between items-center max-w-6xl mx-auto p-3">
         <Link to="/">
           <h1 className="font-bold text-sm sm:text-xl flex flex-wrap">
-            <span className="text-white">69</span>
-            <span className="text-white">Acres</span>
+            <span className="text-white mr-3 ">Dreamscape</span>
+            <span className="text-white">Realty</span>
           </h1>
         </Link>
         <form

@@ -1,5 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import background from "/bck2.jpg";
 
 const Home = () => {
   const navigate = useNavigate();
@@ -10,13 +11,16 @@ const Home = () => {
     navigate("/about");
   };
   return (
-    <div className="bg-white">
-      <div className="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
+    <div
+      className="bg-cover bg-center h-screen   img-bk  z-0 "
+      style={{ backgroundImage: `url(${background})` }}
+    >
+      <div className="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56 z-40 opacity-95 ">
         <div className="text-center">
           <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
-            Data to enrich your online business
+            Welcome TO Dreamscape Realty
           </h1>
-          <p className="mt-6 text-lg leading-8 text-gray-600">
+          <p className="mt-6 text-lg leading-8 text-black">
             Dreamscape Realty invites you to step into a world where dreams meet
             reality. Our passion is turning your real estate dreams into
             tangible, breathtaking realities. With a commitment to excellence

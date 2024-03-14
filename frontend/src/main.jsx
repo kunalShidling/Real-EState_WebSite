@@ -6,7 +6,6 @@ import { persistor, store } from "./redux/store.js";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 // import Home from "./pages/Home.jsx";
-import VideoBackground from "./components/VideoBackground.jsx";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <Provider store={store}>

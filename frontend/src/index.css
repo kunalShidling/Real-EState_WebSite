@@ -3,6 +3,19 @@
 @tailwind utilities;
 
 
+
+/* styles.css */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  /* overflow: hidden; */
+}
+
+/* Add any other global styles here */
+
+
+
 @keyframes spin-left {
   0% {
     transform: translateX(100%);

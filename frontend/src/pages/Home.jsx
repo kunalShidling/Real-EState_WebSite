@@ -1,52 +1,47 @@
 import React from "react";
-import Testimonial from "../components/Testimonial";
+import { useNavigate } from "react-router-dom";
 
 const Home = () => {
+  const navigate = useNavigate();
+  function handleClick() {
+    navigate("/search");
+  }
+  const handleAbout = () => {
+    navigate("/about");
+  };
   return (
-    <div className="bg-gray-100 min-h-screen flex flex-col items-center justify-center">
-      <div className="max-w-4xl mx-auto p-8 bg-white shadow-md rounded-lg">
-        <h1 className="text-4xl font-bold text-gray-800 mb-4">
-          Your Dream Home Awaits
-        </h1>
-        <p className="text-lg text-gray-600 mb-8">
-          Explore our wide range of properties and find the perfect one for you.
-        </p>
-        <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-          View Properties
-        </button>
-      </div>
-
-      <div className="testimonial mt-28">
-        <h1 className="text-3xl">Testimonials</h1>
-        <div className="mt-20 flex gap-4 ">
-          <Testimonial
-            text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus in metus nec justo ullamcorper eleifend eu non ipsum."
-            author="John Doe"
-          />
-          <Testimonial
-            text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus in metus nec justo ullamcorper eleifend eu non ipsum."
-            author="John Doe"
-          />{" "}
-          <Testimonial
-            text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus in metus nec justo ullamcorper eleifend eu non ipsum."
-            author="John Doe"
-          />{" "}
-          <Testimonial
-            text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus in metus nec justo ullamcorper eleifend eu non ipsum."
-            author="John Doe"
-          />{" "}
-          <Testimonial
-            text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus in metus nec justo ullamcorper eleifend eu non ipsum."
-            author="John Doe"
-          />{" "}
-          <Testimonial
-            text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus in metus nec justo ullamcorper eleifend eu non ipsum."
-            author="John Doe"
-          />
-          <Testimonial
-            text="Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Aliquam dapibus lacus eu libero volutpat, eget posuere risus placerat."
-            author="Jane Smith"
-          />
+    <div className="bg-white">
+      <div className="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
+        <div className="text-center">
+          <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
+            Data to enrich your online business
+          </h1>
+          <p className="mt-6 text-lg leading-8 text-gray-600">
+            Dreamscape Realty invites you to step into a world where dreams meet
+            reality. Our passion is turning your real estate dreams into
+            tangible, breathtaking realities. With a commitment to excellence
+            and a deep understanding of the market, we guide you through every
+            step of your real estate journey. Whether you're buying, selling, or
+            investing, Dreamscape Realty is your trusted partner, dedicated to
+            making your dreams come true. Welcome to a new era of real estate,
+            where every dream has a place to call home.
+          </p>
+          <div className="mt-10 flex items-center justify-center gap-x-6">
+            <a
+              href="#"
+              onClick={handleClick}
+              className="rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            >
+              Get started
+            </a>
+            <a
+              href="#"
+              onClick={handleAbout}
+              className="text-sm font-semibold leading-6 text-gray-900"
+            >
+              Learn more <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>

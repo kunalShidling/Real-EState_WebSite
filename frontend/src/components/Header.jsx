@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 export default function Header() {
   const { currentUser } = useSelector((state) => state.user);
+  console.log(currentUser);
   const [searchTerm, setSearchTerm] = useState("");
   const navigate = useNavigate();
   const handleSubmit = (e) => {
@@ -27,14 +28,11 @@ export default function Header() {
       <div className="flex justify-between items-center max-w-6xl mx-auto p-3">
         <Link to="/">
           <h1 className="font-bold text-sm sm:text-xl flex flex-wrap">
-            <span className="text-white mr-3 ">Dreamscape</span>
-            <span className="text-white">Realty</span>
+            <span className="text-white mr-3 ">Suncity</span>
+            <span className="text-white">RealEstate</span>
           </h1>
         </Link>
-        <form
-          onSubmit={handleSubmit}
-          className="bg-black text-white p-4 rounded-lg flex items-center"
-        ></form>
+
         <ul className="flex gap-4">
           <Link to="/">
             <li className="hidden sm:inline text-white hover:underline">
@@ -55,11 +53,13 @@ export default function Header() {
             {currentUser ? (
               <img
                 className="rounded-full h-7 w-7 object-cover"
-                src={currentUser.photo}
+                src={currentUser.avatar}
                 alt="profile"
               />
             ) : (
-              <li className=" text-slate-700 hover:underline"> Sign in</li>
+              <Link to="/sign-in">
+                <li className=" text-white hover:underline"> Sign in</li>
+              </Link>
             )}
           </Link>
         </ul>

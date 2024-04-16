@@ -11,9 +11,9 @@ const About = () => {
     <div>
       <div className="relative isolate overflow-hidden  bg-gray-900 py-24 sm:py-32">
         <img
-          src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&crop=focalpoint&fp-y=.8&w=2830&h=1500&q=80&blend=111827&sat=-100&exp=15&blend-mode=multiply"
+          src="https://images.unsplash.com/photo-1512632578888-169bbbc64f33?q=80&w=2560&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D "
           alt=""
-          className="absolute inset-0 -z-10 h-full w-full object-cover object-right md:object-center"
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-right md:object-center opacity-20 "
         />
         <div
           className="hidden sm:absolute sm:-top-10 sm:right-1/2 sm:-z-10 sm:mr-10 sm:block sm:transform-gpu sm:blur-3xl"
@@ -45,31 +45,30 @@ const About = () => {
               About Us
             </h2>
             <p className="mt-6 text-lg leading-8 text-gray-300">
-              <span className="text-3xl"> DreamScape Realty </span> , Its a
-              startup Founded 4 members group speciliazed in property portal,
-              deals with every aspect of the consumers’ needs in the real estate
-              industry. It is an online forum where buyers, sellers and
-              brokers/agents can exchange information about real estate
-              properties quickly, effectively and inexpensively. At Dream Scape
-              Realty, you can advertise a property, search for a property,
-              browse through properties, build your own property microsite, and
-              keep yourself updated with the latest news and trends making
-              headlines in the realty sector. <br />
+              <span className="text-3xl"> SunCity</span> , Its a startup Founded
+              4 members group speciliazed in property portal, deals with every
+              aspect of the consumers’ needs in the real estate industry. It is
+              an online forum where buyers, sellers and brokers/agents can
+              exchange information about real estate properties quickly,
+              effectively and inexpensively. At Dream Scape Realty, you can
+              advertise a property, search for a property, browse through
+              properties, build your own property microsite, and keep yourself
+              updated with the latest news and trends making headlines in the
+              realty sector. <br />
               <br className="mt-5" />
-              <h2 className="text-3xl">✨Why DreamScape ?</h2>
-              At present, DreamScape prides itself for having around nine lakh
+              <h2 className="text-3xl">✨Why Suncity ?</h2>
+              At present, Suncity prides itself for having around nine lakh
               property listings spanning across 600+ cities in India. Of all,
               the website held over 5.7 lakh paid listings at the end of FY
               2018-19. In addition to providing an online platform to real
               estate developers, brokers and property owners for listing their
-              property for sale, purchase or rent, Dreamscape offers
-              advertisement stints such as microsites, banners, home page links
-              and project pages to the clients for better visibility and
-              branding in the market. With the ever-evolving online search
-              behaviour, DreamScape shares updated information pertinent to real
-              estate activities, assisting prospective buyers to make informed
-              buying decision. We make online property search easier, quicker
-              and smarter!
+              property for sale, purchase or rent, Suncity offers advertisement
+              stints such as microsites, banners, home page links and project
+              pages to the clients for better visibility and branding in the
+              market. With the ever-evolving online search behaviour,Suncity
+              shares updated information pertinent to real estate activities,
+              assisting prospective buyers to make informed buying decision. We
+              make online property search easier, quicker and smarter!
             </p>
           </div>
           <div className="mx-auto mt-10 max-w-2xl lg:mx-0 lg:max-w-none  ">

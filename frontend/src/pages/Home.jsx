@@ -16,10 +16,10 @@ const Home = () => {
         <div className="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56 z-40 opacity-95 ">
           <div className="text-center">
             <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
-              Welcome TO Dreamscape Realty
+              Welcome To Suncity RealEstate
             </h1>
             <p className="mt-6 text-lg leading-8 text-black">
-              Dreamscape Realty invites you to step into a world where dreams
+              Suncity Realestate invites you to step into a world where dreams
               meet reality. Our passion is turning your real estate dreams into
               tangible, breathtaking realities. With a commitment to excellence
               and a deep understanding of the market, we guide you through every

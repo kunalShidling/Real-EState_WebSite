@@ -233,9 +233,11 @@ export default function Profile() {
         >
           Delete account
         </span>
+        <Link to={'/'}>
         <span onClick={handleSignOut} className="text-red-700 cursor-pointer">
           Log out
         </span>
+        </Link>
       </div>
 
       <p className="text-red-700 mt-5">{error ? error : ""}</p>

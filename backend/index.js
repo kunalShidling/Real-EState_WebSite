@@ -9,7 +9,9 @@ import path from "path";
 dotenv.config();
 mongoose
   .connect(
-    process.env.DBURL
+    // process.env.DBURL
+
+    "mongodb+srv://shreezvevoo:9enIfMqRJszkkqFj@realestate-cluster.s9tjvx4.mongodb.net/?retryWrites=true&w=majority",
     // "mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.1.5",
   )
   .then(() => {
@@ -23,7 +25,6 @@ const app = express();
 app.use(express.json());
 
 const __dirname = path.resolve();
-
 
 //CORS
 
@@ -43,11 +44,10 @@ app.use("/api/user", userRouter);
 app.use("/api/auth", userAuth);
 app.use("/api/listing", listingRouter);
 
- app.use(express.static(path.join(__dirname, "/frontend/dist")));
- app.get("*", (req, res) => {
- res.sendFile(path.join(__dirname, "frontend", "dist", "index.html"));
- });
-
+app.use(express.static(path.join(__dirname, "/frontend/dist")));
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "frontend", "dist", "index.html"));
+});
 
 app.use((err, req, res, next) => {
   const statusCode = err.statusCode || 500;

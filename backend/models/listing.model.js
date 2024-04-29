@@ -38,6 +38,10 @@ const listingSchema = new mongoose.Schema(
       type: Boolean,
       required: true,
     },
+    contactInfo: {
+      type: String,
+      required: true,
+    },
     type: {
       type: String,
       required: true,

@@ -100,6 +100,10 @@ export default function Listing() {
               <span className="font-semibold text-black">Description - </span>
               {listing.description}
             </p>
+            <p className="text-slate-800">
+              <span className="font-semibold text-black">Contact Info - </span>
+              {listing.contactInfo}
+            </p>
             <ul className="text-black font-semibold text-sm flex  flex-col flex-wrap items-center gap-4 sm:gap-6">
               <li className="flex items-center gap-1 whitespace-nowrap ">
                 <FaBed className="text-lg" />

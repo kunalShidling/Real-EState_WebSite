@@ -42,6 +42,12 @@ const listingSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+
+    userMobile: {
+      type: Number,
+      required: true,
+    },
+
     type: {
       type: String,
       required: true,

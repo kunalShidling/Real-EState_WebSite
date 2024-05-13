@@ -19,6 +19,7 @@ export default function CreateListing() {
     description: "",
     address: "",
     contactInfo: "",
+    userMobile: "",
     type: "rent",
     bedrooms: 1,
     bathrooms: 1,
@@ -192,12 +193,21 @@ export default function CreateListing() {
           />
           <input
             type="text"
-            placeholder="Contact Info (email/MobileNo)"
+            placeholder="Contact Info (email)"
             className="border p-3 rounded-lg"
             id="contactInfo"
             required
             onChange={handleChange}
             value={formData.contactInfo}
+          />
+          <input
+            type="text"
+            placeholder="Contact Number(MobileNo/Whatsapp)"
+            className="border p-3 rounded-lg"
+            id="userMobile"
+            required
+            onChange={handleChange}
+            value={formData.userMobile}
           />
           <div className="flex gap-6 flex-wrap">
             <div className="flex gap-2">

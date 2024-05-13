@@ -22,6 +22,7 @@ export default function Listing() {
   const [error, setError] = useState(false);
   const [copied, setCopied] = useState(false);
   const [contact, setContact] = useState(false);
+  const [userMobile, setUserMobile] = useState(false);
   const params = useParams();
   const { currentUser } = useSelector((state) => state.user);
 
@@ -76,7 +77,7 @@ export default function Listing() {
           )}
           <div className="flex flex-col max-w-4xl mx-auto p-3 my-7 gap-4">
             <p className="text-2xl font-semibold">
-              {listing.name} - ₹ {" "}
+              {listing.name} - ₹{" "}
               {listing.offer
                 ? listing.discountPrice.toLocaleString("en-US")
                 : listing.regularPrice.toLocaleString("en-US")}
@@ -100,9 +101,15 @@ export default function Listing() {
               <span className="font-semibold text-black">Description - </span>
               {listing.description}
             </p>
-            <p className="text-slate-800">
-              <span className="font-semibold text-black">Contact Info - </span>
+            <p className="text-slate-800 gap-2  ">
+
+              Land Lord Contact Details
+              <br/>
+              <span className="font-semibold text-black">Contact Email  - </span>
               {listing.contactInfo}
+              <br />
+              <span className="font-semibold  text-black">Contact Number - </span>
+              {listing.userMobile}
             </p>
             <ul className="text-black font-semibold text-sm flex  flex-col flex-wrap items-center gap-4 sm:gap-6">
               <li className="flex items-center gap-1 whitespace-nowrap ">

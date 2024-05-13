@@ -192,7 +192,7 @@ export default function CreateListing() {
             value={formData.address}
           />
           <input
-            type="text"
+            type="email"
             placeholder="Contact Info (email)"
             className="border p-3 rounded-lg"
             id="contactInfo"
@@ -201,7 +201,7 @@ export default function CreateListing() {
             value={formData.contactInfo}
           />
           <input
-            type="text"
+            type="number"
             placeholder="Contact Number(MobileNo/Whatsapp)"
             className="border p-3 rounded-lg"
             id="userMobile"

@@ -192,7 +192,7 @@ export default function CreateListing() {
             value={formData.address}
           />
           <input
-            type="email"
+            type="string"
             placeholder="Contact Info (email)"
             className="border p-3 rounded-lg"
             id="contactInfo"
